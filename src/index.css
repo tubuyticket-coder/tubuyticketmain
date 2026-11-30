@@ -109,3 +109,44 @@
   .header-right .header-cta{padding:8px 7px;font-size:9px;max-width:94px}
   .mobile-toggle{padding:3px}
 }
+
+
+/* Full-screen, phone-first payment waiting experience */
+.payment-waiting-overlay{
+  position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;
+  padding:calc(18px + env(safe-area-inset-top)) 16px calc(18px + env(safe-area-inset-bottom));
+  background:rgba(7,17,34,.94);backdrop-filter:blur(12px);overflow-y:auto;
+  -webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+}
+.payment-waiting-card{
+  width:min(440px,100%);max-height:100%;overflow-y:auto;flex:none;
+  padding:clamp(22px,5vw,34px);border-radius:22px;background:#fffefa;color:var(--navy);
+  text-align:center;box-shadow:0 24px 90px #0006;
+}
+.payment-waiting-brand{display:flex;justify-content:center;margin-bottom:18px}
+.payment-waiting-brand .brand{transform:scale(.92);transform-origin:center}
+.payment-waiting-card .payment-orbit{width:68px;height:68px}
+.payment-waiting-card .eyebrow{justify-content:center;margin-top:16px;font-size:9px;letter-spacing:1px}
+.payment-waiting-card h3{font-size:clamp(25px,7vw,31px);line-height:1.12;letter-spacing:-.8px;margin:12px 0}
+.payment-waiting-card h3 em{font-family:var(--serif);color:var(--orange)}
+.payment-waiting-card .payment-waiting-message{min-height:0;margin:0 auto 16px;max-width:330px;font-size:13px;line-height:1.6;color:#68737e;overflow-wrap:anywhere}
+.payment-waiting-summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 14px;margin:16px 0;background:#f5f1e9;border:1px solid #ebe4d8;border-radius:12px;text-align:left}
+.payment-waiting-summary span{min-width:0;font-size:12px;font-weight:600;overflow-wrap:anywhere}
+.payment-waiting-summary strong{flex:none;font-size:16px;color:var(--navy)}
+.payment-waiting-card .payment-progress{height:4px;margin:18px 0 20px;border-radius:8px}
+.payment-waiting-steps{display:grid;gap:10px;text-align:left}
+.payment-waiting-steps>div{display:flex;align-items:center;gap:11px;padding:10px 11px;border:1px solid #eee9e0;border-radius:10px;background:#fff}
+.payment-waiting-steps b{width:25px;height:25px;flex:none;display:grid;place-items:center;border-radius:50%;background:#fff0e8;color:var(--orange);font-size:11px}
+.payment-waiting-steps span{font-size:11px;line-height:1.45;color:#526071}
+.payment-waiting-card .payment-waiting-note{display:block;margin-top:17px;color:#85898c;font-size:10px;line-height:1.55}
+@media(max-width:480px){
+  .payment-waiting-overlay{align-items:center;padding:calc(12px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom))}
+  .payment-waiting-card{width:100%;padding:22px 18px;border-radius:18px}
+  .payment-waiting-brand{margin-bottom:12px}
+  .payment-waiting-card .payment-orbit{width:60px;height:60px}
+  .payment-waiting-card .payment-waiting-message{font-size:12px}
+  .payment-waiting-summary{margin:13px 0;padding:12px}
+  .payment-waiting-steps{gap:8px}
+  .payment-waiting-steps>div{padding:9px}
+}
+@media(prefers-reduced-motion:reduce){.payment-waiting-overlay,.payment-waiting-card,.payment-orbit:before,.payment-orbit:after,.payment-progress span{animation:none!important}}
